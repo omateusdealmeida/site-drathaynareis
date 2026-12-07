@@ -84,6 +84,12 @@
   .foot a { color: #F0B2A6; }
   .copy { border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; padding-bottom: 28px; color: #8E7D77; font-size: 13px; }
 
+  .marquee { margin-top: 44px; overflow: hidden; }
+  .track { display: flex; gap: 18px; width: max-content; animation: rolar 60s linear infinite; }
+  .track img { height: 420px; width: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 16px 40px rgba(120,80,70,.08); }
+  @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 9px)); } }
+  @media (max-width: 820px) { .track img { height: 320px; } .track { animation-duration: 45s; } }
+
   .float { position: fixed; right: 22px; bottom: 22px; z-index: 70; width: 60px; height: 60px; border-radius: 999px; background: #25D366; display: grid; place-items: center; box-shadow: 0 14px 34px rgba(37,211,102,.4); }
 
   @media (max-width: 820px) {
@@ -103,6 +109,7 @@
   <div class="wrap nav">
     <a href="#top" class="brand"><span class="mono">TR</span><span style="font-size:19px">Dra. Thayná Reis</span></a>
     <nav class="links">
+      <a href="#resultados">Resultados</a>
       <a href="#metodo">Como trabalho</a>
       <a href="#consulta">Consulta</a>
       <a href="#faq">Dúvidas</a>
@@ -130,6 +137,22 @@
         <div class="pill" style="left:4%;bottom:14%">✓ Resultado natural</div>
         <div class="pill" style="right:2%;top:12%">♡ Atendimento individual</div>
       </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="alt" style="overflow:hidden">
+    <div class="wrap">
+      <span class="tag">Resultados reais</span>
+      <h2 class="h2">Rostos reais. Mais leves, sem perder a essência.</h2>
+    </div>
+    <div class="marquee" aria-label="Antes e depois de pacientes">
+      <div class="track">
+        <img src="casos/caso-01.jpg" alt="Antes e depois Natural Lift" loading="lazy"><img src="casos/caso-02.jpg" alt="Antes e depois harmonização masculina" loading="lazy"><img src="casos/caso-03.jpg" alt="Antes e depois" loading="lazy"><img src="casos/caso-04.jpg" alt="Antes e depois" loading="lazy"><img src="casos/caso-05.jpg" alt="Antes e depois Natural Lift" loading="lazy"><img src="casos/caso-06.jpg" alt="Antes e 15 dias após Natural Lift" loading="lazy"><img src="casos/caso-07.jpg" alt="Antes e depois" loading="lazy"><img src="casos/caso-08.jpg" alt="Antes e depois" loading="lazy"><img src="casos/caso-09.jpg" alt="Antes e depois" loading="lazy"><img src="casos/caso-10.jpg" alt="Antes e depois" loading="lazy">
+        <img src="casos/caso-01.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-02.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-03.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-04.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-05.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-06.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-07.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-08.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-09.jpg" alt="" aria-hidden="true" loading="lazy"><img src="casos/caso-10.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+    <div class="wrap">
+      <p style="margin-top:18px;font-size:13px;color:#9A8A83">Pacientes reais, imagens publicadas com autorização. Resultados variam de pessoa para pessoa.</p>
     </div>
   </section>
 
