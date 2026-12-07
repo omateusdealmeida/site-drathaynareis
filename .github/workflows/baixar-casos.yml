@@ -1,0 +1,25 @@
+name: baixar-casos
+on:
+  workflow_dispatch:
+  push:
+    paths: [casos.txt]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p casos
+          while read -r n url; do
+            [ -z "$n" ] && continue
+            curl -fsSL -A "Mozilla/5.0" -o "casos/caso-$n.jpg" "$url" && echo "ok $n" || echo "FALHOU $n"
+          done < casos.txt
+          ls -la casos
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add casos
+          git commit -m "Fotos dos casos" || echo "nada novo"
+          git push
